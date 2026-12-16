@@ -28,4 +28,5 @@ public class DictionaryImpl implements Dictionary {
             throw new NotDefinedException("La palabra introducida no se encuentra en el diccionario.");
         }
    }
+
 }

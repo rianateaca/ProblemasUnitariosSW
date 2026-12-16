@@ -2,6 +2,7 @@ package problema1;
 
 import problema1.NotDefinedException;
 
+import java.util.Collection;
 import java.util.List;
 
 interface Dictionary {
