@@ -2,18 +2,15 @@ package problema1;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
-
 
 public class DictionaryTest {
     private Dictionary dictionary;
 
     @BeforeEach
     void setUp(){
-        Dictionary dictionary = new DictionaryImpl();
+        dictionary = new DictionaryImpl();
     }
 
     @Test
@@ -29,9 +26,12 @@ public class DictionaryTest {
         dictionary.defineWord("Banco","Asiento");               // añadir varias nuevas palabra
         dictionary.defineWord("Cabra","Animal");
         dictionary.defineWord("Empanada","Comida");
-        assertEquals("Asiento", dictionary.getDefinitions("Banco"));
-        assertEquals("Animal", dictionary.getDefinitions("Cabra"));
-        assertEquals("Comida", dictionary.getDefinitions("Empanada"));
+        List<String> definitions_banco = dictionary.getDefinitions("Banco");
+        List<String> definitions_cabra = dictionary.getDefinitions("Cabra");
+        List<String> definitions_empanada = dictionary.getDefinitions("Empanada");
+        assertTrue(definitions_banco.contains("Asiento"));
+        assertTrue(definitions_cabra.contains("Animal"));
+        assertTrue(definitions_empanada.contains("Comida"));
     }
 
     @Test
@@ -48,7 +48,7 @@ public class DictionaryTest {
 
     @Test
     void testGetDefinitions_addDefinitionToAWordIsNotInTheDicctionary() {
-        assertThrows(NotDefinedException.class, () -> {
+        assertThrows(NotDefinedException.class, () -> {                     // Conseguir la definición de una palabra que no está en el diccionario
             dictionary.getDefinitions("Banco");
         });
     }
