@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 public class DictionaryImpl implements Dictionary {
 
     private Map <String, List<String>> words;               // utilizo Map para almacenar cada palabra con su definición (o varias definiciones)
