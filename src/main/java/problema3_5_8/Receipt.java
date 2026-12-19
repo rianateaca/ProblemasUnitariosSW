@@ -4,26 +4,34 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 
 public class Receipt {
 
-    private Map<BigDecimal, Integer> lines;
+    private final Map<BigDecimal, Integer> lines;
     private boolean isClosed;
     private BigDecimal totalPrice = BigDecimal.ZERO;
     private int totalUnits = 0;
 
     public Receipt(){
-        lines = new HashMap<>();
+        lines = new TreeMap<>();
         isClosed = false;
+    }
+
+    public Map<BigDecimal, Integer> getLines() {
+        return lines;
+    }
+
+    public boolean isClosed() {
+        return isClosed;
     }
 
     public void addLine(BigDecimal pricePerUnit, int numUnits)  throws IsClosedException{
         if (!isClosed){
-            BigDecimal price = pricePerUnit.setScale(2, RoundingMode.HALF_UP);     // para que no haya disctinción entre 2,5 y 2,50
-            if(lines.containsKey(price)){                                                   // si ya existe algún producto con el mismo precio, sumar las unidades.
-                lines.put(price,lines.get(price) + numUnits);
+            if(lines.containsKey(pricePerUnit)){                                                   // si ya existe algún producto con el mismo precio, sumar las unidades.
+                lines.put(pricePerUnit,lines.get(pricePerUnit) + numUnits);
             } else {
-                lines.put(price,numUnits);
+                lines.put(pricePerUnit,numUnits);
             }
             totalUnits += numUnits;
             BigDecimal priceLine = pricePerUnit.multiply(BigDecimal.valueOf(numUnits));
@@ -45,6 +53,6 @@ public class Receipt {
     }
 
     public BigDecimal getTotal(){
-        return totalPrice.setScale(2, RoundingMode.HALF_UP);
+        return totalPrice;
     }
 }
